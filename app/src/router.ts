@@ -1,4 +1,7 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
+import CaseDetailView from '@/views/CaseDetailView.vue';
+import CaseDetailTimelineView from '@/views/case/CaseDetailTimelineView.vue';
+import { useAppStore } from '@/stores/app.store';
 
 /**
  * Extends vue-router's RouteMeta with app-specific metadata.
@@ -33,32 +36,35 @@ const routes: Array<RouteRecordRaw> = [
             {
                 path: '',
                 name: 'default',
-                redirect: { name: 'incidents' }
+                redirect: { name: 'cases' }
             },
             {
-                path: 'incidents',
-                name: 'incidents',
-                component: () => import('@/views/IncidentsView.vue'),
+                path: 'cases',
+                name: 'cases',
+                component: () => import('@/views/CasesView.vue'),
                 meta: {
-                    title: 'Incidents',
-                    icon: 'carbon:calendar',
+                    title: 'Cases',
+                    icon: 'i-lucide-folder-kanban',
                     onNavbar: true,
                 }
             },
             {
-                path: 'incidents/:id',
-                name: 'incident',
-                component: () => import('@/views/IncidentDetailView.vue'),
-                meta: {
-                    title: 'Incident',
-                    onNavbar: false,
-                }
+                path: '/cases/:id',
+                component: CaseDetailView,
+                children: [
+                    { path: '', name: 'case-detail', redirect: to => ({ name: 'case-timeline', params: to.params }) },
+                    { path: 'timeline', name: 'case-timeline', component: CaseDetailTimelineView },
+                    { path: 'iocs', name: 'case-iocs', component: () => import('@/views/case/CaseDetailIocView.vue') },
+                    { path: 'entities', name: 'case-entities', component: () => import('@/views/case/CaseDetailEntityView.vue') },
+                    { path: 'artifacts', name: 'case-artifacts', component: () => import('@/views/case/CaseDetailArtifactView.vue') }
+                ]
             },
+            {
+                path: ':pathMatch(.*)*',
+                name: 'not-found',
+                component: () => import('@/views/NotFoundView.vue')
+            }
         ]
-    },
-    {
-        path: '/:pathMatch(.*)*',
-        redirect: { name: 'incidents' }
     }
 ];
 
@@ -66,8 +72,23 @@ const router = createRouter({
     history: createWebHistory(),
     routes: routes,
     scrollBehavior() {
-        return { top: 0 }
+        return { top: 0 };
     }
+});
+
+/**
+ * Navigation errors (e.g. a lazy route chunk failing to load) show the error page.
+ */
+router.onError(err => {
+    console.error(err);
+    useAppStore().setError(err);
+});
+
+/**
+ * Navigating to another page leaves the error page.
+ */
+router.afterEach((to, from) => {
+    if (to.path !== from.path) useAppStore().clearError();
 });
 
 export default router;
