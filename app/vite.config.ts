@@ -22,8 +22,8 @@ export default defineConfig({
       },
       ui: {
         colors: {
-          primary: 'steel',
-          neutral: 'ash',
+          primary: 'teal',
+          neutral: 'smoke',
           'severity-critical': 'crimson',
           'severity-high': 'ember',
           'severity-medium': 'ochre',
@@ -31,10 +31,11 @@ export default defineConfig({
         },
         button: {
           // DESIGN.md: hover darkens one step, pressed two (in dark mode the accent lightens instead).
+          // Light primary buttons fill with the exact brand teal (600); text, links and focus use 700 (--ui-primary).
           compoundVariants: [
-            { color: 'primary', variant: 'solid', class: 'hover:bg-primary-800 active:bg-primary-900 dark:hover:bg-primary-300 dark:active:bg-primary-200' },
+            { color: 'primary', variant: 'solid', class: 'bg-primary-600 hover:bg-primary-700 active:bg-primary-800 dark:bg-primary dark:hover:bg-primary-200 dark:active:bg-primary-100' },
             { color: 'error', variant: 'solid', class: 'hover:bg-error-800 active:bg-error-900 dark:hover:bg-error-300 dark:active:bg-error-200' },
-            // DESIGN.md: focus shows a 2px steel-blue outline with a 2px offset, on every color and variant.
+            // DESIGN.md: focus shows a 2px teal outline with a 2px offset, on every color and variant.
             {
               variant: ['solid', 'outline', 'soft', 'subtle', 'ghost', 'link'],
               class: 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'

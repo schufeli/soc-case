@@ -1,5 +1,5 @@
 /** IndexedDB database of the app. Case details stay in localStorage; only file contents live here. */
-const DB_NAME = 'soc-incident';
+const DB_NAME = 'soc-case';
 const DB_VERSION = 1;
 /** Object store of the original artifact files, keyed by artifact id. */
 const CONTENT_STORE = 'artifact-content';

@@ -73,11 +73,11 @@ const breadcrumbItems = computed<BreadcrumbItem[]>(() => {
         <USidebar v-model:open="isSidebarOpen" collapsible="icon" rail breakpoint="sm"
             :ui="{ container: 'bg-default', body: 'p-0', footer: 'p-0' }">
             <template #header="{ state }">
-                <RouterLink :to="navTarget('default')" aria-label="SOC-INCIDENT, home"
+                <RouterLink :to="navTarget('default')" aria-label="SOC-CASE, home"
                     class="flex min-w-0 flex-1 items-center gap-2 p-1.5 font-semibold text-highlighted"
                     :class="state === 'collapsed' && 'justify-center'">
-                    <UIcon name="i-lucide-notebook-tabs" class="size-5 shrink-0 text-muted" />
-                    <span v-if="state === 'expanded'" class="truncate">SOC-INCIDENT</span>
+                    <img :src="appStore.isDark ? '/logo-mark-dark.svg' : '/logo-mark.svg'" alt="" class="size-6 shrink-0" />
+                    <span v-if="state === 'expanded'" class="truncate">SOC-CASE</span>
                 </RouterLink>
             </template>
             <template #default="{ state }">

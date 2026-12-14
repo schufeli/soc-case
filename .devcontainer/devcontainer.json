@@ -1,7 +1,7 @@
 {
-  "name": "SOC-INCIDENT: APP (DEVELOPMENT)",
+  "name": "SOC-CASE: APP (DEVELOPMENT)",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:latest",
-  "workspaceFolder": "/workspaces/soc-incident/app/",
+  "workspaceFolder": "/workspaces/soc-case/app/",
 
   // Forward Vite's dev server port to your machine
   "forwardPorts": [5173],
@@ -11,7 +11,6 @@
       "onAutoForward": "openBrowser"
     }
   },
-  
   "customizations": {
     "vscode": {
       "extensions": [
